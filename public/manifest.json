@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Volume Control",
+  "version": "1.0.0",
+  "description": "Sube, baja o silencia el volumen de cada pestaña, de 0 % a 600 %, con limitador de distorsión.",
+  "homepage_url": "https://github.com/hectorolisan/volume-control",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "Controlar volumen"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'"
+  }
+}
