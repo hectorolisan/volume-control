@@ -13,7 +13,72 @@
       <h1 class="text-base">Volume Control</h1>
     </header>
 
-    <main class="card"></main>
+    <main class="flex flex-col gap-2">
+      <section class="flex flex-col gap-2 rounded-xl border bg-card p-3 shadow-xs">
+        <p id="title" class="truncate text-xs text-muted-foreground"></p>
+        <output id="value" for="volume" class="text-center font-heading text-4xl font-extrabold tabular-nums"></output>
+        <div>
+          <input id="volume" type="range" min="0" max="600" step="5" aria-label="Volumen" class="slider" />
+          <div class="flex justify-between font-mono text-[10px] text-muted-foreground" aria-hidden="true">
+            <span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span
+            ><span>600</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="mute" type="button" class="action">
+            <svg
+              class="size-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"
+              />
+              <path d="m16 9 6 6" />
+              <path d="m22 9-6 6" /></svg
+            >Silenciar
+          </button>
+          <button id="reset" type="button" class="action">
+            <svg
+              class="size-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 12a9 9 0 1 0 9-9 9.750 9.750 0 0 0-6.740 2.740L3 8" />
+              <path d="M3 3v5h5" /></svg
+            >Restablecer
+          </button>
+        </div>
+      </section>
+
+      <p id="status" role="status" class="text-center text-xs text-muted-foreground empty:hidden"></p>
+
+      <section id="others" aria-labelledby="others-title" hidden>
+        <h2 id="others-title" class="mb-1 px-1 text-xs font-medium">Otras pestañas con sonido</h2>
+        <ul id="tabs" class="max-h-40 card overflow-y-auto"></ul>
+      </section>
+      <template id="tab">
+        <li>
+          <button
+            type="button"
+            class="flex w-full items-center gap-3 px-3 py-2 text-left text-xs font-medium transition-colors hover:bg-muted"
+          >
+            <span data-title class="flex-1 truncate"></span>
+            <span data-volume class="font-mono text-[11px] text-muted-foreground"></span>
+          </button>
+        </li>
+      </template>
+    </main>
 
     <footer
       class="flex flex-wrap items-center justify-center gap-1.5 border-t pt-2 font-mono text-[10px] text-muted-foreground"
